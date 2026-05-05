@@ -23,9 +23,9 @@ const ProductInput = ({ onAnalyze, isLoading }) => {
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.3)'
         }}
       >
-        <form onSubmit={handleSubmit} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <div style={{ flex: 1, position: 'relative' }}>
-            <div style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }}>
+        <form onSubmit={handleSubmit} className="product-input-form" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ flex: '1 1 400px', position: 'relative' }}>
+            <div style={{ position: 'absolute', left: '1.5rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', zIndex: 2 }}>
               <Search size={22} />
             </div>
             <input
@@ -36,18 +36,18 @@ const ProductInput = ({ onAnalyze, isLoading }) => {
               onChange={(e) => setUrl(e.target.value)}
               required
               disabled={isLoading}
-              style={{ paddingLeft: '3.75rem', background: 'transparent', border: 'none' }}
+              style={{ paddingLeft: '3.75rem', background: 'transparent', border: 'none', width: '100%', position: 'relative', zIndex: 1 }}
             />
           </div>
           
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', paddingRight: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', paddingRight: '0.5rem', position: 'relative', zIndex: 10, flex: '0 1 auto' }}>
             <div 
               onClick={() => !isLoading && setForceRefresh(!forceRefresh)}
               style={{ 
                 display: 'flex', 
                 alignItems: 'center', 
                 gap: '0.5rem', 
-                cursor: isLoading ? 'not-allowed' : 'pointer', 
+                cursor: 'pointer', 
                 padding: '0.75rem 1.25rem', 
                 borderRadius: '16px',
                 background: forceRefresh ? 'rgba(59, 130, 246, 0.1)' : 'rgba(255,255,255,0.03)',
@@ -68,7 +68,15 @@ const ProductInput = ({ onAnalyze, isLoading }) => {
               type="submit" 
               className="btn-primary" 
               disabled={isLoading || !url.trim()}
-              style={{ minWidth: '160px', padding: '0.85rem 1.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem', justifyContent: 'center' }}
+              style={{ 
+                minWidth: '160px', 
+                padding: '0.85rem 1.75rem', 
+                display: 'flex', 
+                alignItems: 'center', 
+                gap: '0.75rem', 
+                justifyContent: 'center',
+                cursor: (isLoading || !url.trim()) ? 'not-allowed' : 'pointer'
+              }}
             >
               {isLoading ? (
                 <span>Analyzing...</span>
